@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <h1>AI Chatbot</h1>
+            <div class="mode-buttons">
+                <button class="mode-btn active" data-mode="simple">
+                    <span class="icon">💬</span>
+                    Simple Chat
+                </button>
+                <button class="mode-btn" data-mode="memory">
+                    <span class="icon">🧠</span>
+                    Memory Chat
+                </button>
+                <button class="mode-btn" data-mode="coding">
+                    <span class="icon">💻</span>
+                    Code Helper
+                </button>
+                <button class="mode-btn" data-mode="tutor">
+                    <span class="icon">👨‍🏫</span>
+                    AI Tutor
+                </button>
+                <button class="mode-btn" data-mode="image">
+                    <span class="icon">🖼️</span>
+                    Image Analysis
+                </button>
+                <button class="mode-btn" data-mode="file">
+                    <span class="icon">📄</span>
+                    File Q&A
+                </button>
+            </div>
+            <button class="reset-btn" id="resetBtn">Clear History</button>
+        </div>
+
+        <div class="chat-container">
+            <div class="chat-header">
+                <h2 id="modeTitle">Simple Chatbot</h2>
+                <p id="modeDesc">Have a conversation with the AI</p>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="welcome-message">
+                    <h3>Welcome to AI Chatbot! 🤖</h3>
+                    <p>Select a mode and start chatting. Each mode has different capabilities:</p>
+                    <ul>
+                        <li><strong>Simple Chat:</strong> One-off conversations</li>
+                        <li><strong>Memory Chat:</strong> Maintains conversation history</li>
+                        <li><strong>Code Helper:</strong> Get programming assistance</li>
+                        <li><strong>AI Tutor:</strong> Learn concepts step-by-step</li>
+                        <li><strong>Image Analysis:</strong> Describe or analyze images</li>
+                        <li><strong>File Q&A:</strong> Ask questions about documents</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="input-section">
+                <!-- Text Input Section -->
+                <div id="textInputSection" class="input-group">
+                    <input 
+                        type="text" 
+                        id="userInput" 
+                        placeholder="Type your message..."
+                        autocomplete="off"
+                    >
+                    <button id="sendBtn" class="send-btn">Send</button>
+                </div>
+
+                <!-- Image Input Section (Hidden by default) -->
+                <div id="imageInputSection" class="input-group hidden">
+                    <input type="file" id="imageInput" accept="image/*">
+                    <input 
+                        type="text" 
+                        id="imagePrompt" 
+                        placeholder="What would you like to know about this image?"
+                    >
+                    <button id="analyzeBtn" class="send-btn">Analyze</button>
+                </div>
+
+                <!-- File Input Section (Hidden by default) -->
+                <div id="fileInputSection" class="input-group hidden">
+                    <input type="file" id="fileInput" accept=".txt,.pdf,.doc,.docx">
+                    <input 
+                        type="text" 
+                        id="fileQuestion" 
+                        placeholder="Ask a question about the document..."
+                    >
+                    <button id="askBtn" class="send-btn">Ask</button>
+                </div>
+
+                <div id="loadingIndicator" class="loading hidden">
+                    <span class="spinner"></span>
+                    <span>Thinking...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
